@@ -69,15 +69,27 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'user-units': UserUnit;
+    weapon: Weapon;
+    'weapon-category': WeaponCategory;
+    'weapon-sub-category': WeaponSubCategory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    'weapon-category': {
+      subCategories: 'weapon-sub-category';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'user-units': UserUnitsSelect<false> | UserUnitsSelect<true>;
+    weapon: WeaponSelect<false> | WeaponSelect<true>;
+    'weapon-category': WeaponCategorySelect<false> | WeaponCategorySelect<true>;
+    'weapon-sub-category': WeaponSubCategorySelect<false> | WeaponSubCategorySelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -163,6 +175,56 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "user-units".
+ */
+export interface UserUnit {
+  id: string;
+  name: string;
+  user: string | User;
+  weapon?: (string | null) | Weapon;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weapon".
+ */
+export interface Weapon {
+  id: string;
+  name?: string | null;
+  category?: (string | null) | WeaponCategory;
+  subCategory?: (string | null) | WeaponSubCategory;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weapon-category".
+ */
+export interface WeaponCategory {
+  id: string;
+  name?: string | null;
+  subCategories?: {
+    docs?: (string | WeaponSubCategory)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weapon-sub-category".
+ */
+export interface WeaponSubCategory {
+  id: string;
+  name: string;
+  category: string | WeaponCategory;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -192,6 +254,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'user-units';
+        value: string | UserUnit;
+      } | null)
+    | ({
+        relationTo: 'weapon';
+        value: string | Weapon;
+      } | null)
+    | ({
+        relationTo: 'weapon-category';
+        value: string | WeaponCategory;
+      } | null)
+    | ({
+        relationTo: 'weapon-sub-category';
+        value: string | WeaponSubCategory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -274,6 +352,48 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "user-units_select".
+ */
+export interface UserUnitsSelect<T extends boolean = true> {
+  name?: T;
+  user?: T;
+  weapon?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weapon_select".
+ */
+export interface WeaponSelect<T extends boolean = true> {
+  name?: T;
+  category?: T;
+  subCategory?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weapon-category_select".
+ */
+export interface WeaponCategorySelect<T extends boolean = true> {
+  name?: T;
+  subCategories?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weapon-sub-category_select".
+ */
+export interface WeaponSubCategorySelect<T extends boolean = true> {
+  name?: T;
+  category?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
